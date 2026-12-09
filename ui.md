@@ -28,7 +28,24 @@
 | 오류 | 빨강 | `text-red-600` / `bg-red-50` |
 | 성공/저장됨 | 초록 | `text-emerald-700` / `bg-emerald-50` |
 
-강조색은 인디고 하나만 씁니다. 다크 모드는 현재 범위에 포함하지 않으며, 스캐폴드의 `prefers-color-scheme: dark` 블록은 UI 구현 시 제거해 라이트 테마로 통일합니다.
+강조색은 인디고 하나만 씁니다.
+
+### 다크 모드
+
+`<html>`의 `.dark` 클래스로 전환합니다(`globals.css`의 `@custom-variant dark`). 라이트 클래스 옆에 `dark:` 클래스를 함께 붙입니다.
+
+| 용도 | Tailwind 클래스 |
+|---|---|
+| 페이지 배경 | `dark:bg-slate-950` |
+| 카드/헤더/푸터 배경 | `dark:bg-slate-900` |
+| 기본 텍스트 | `dark:text-slate-100` |
+| 보조/메타 텍스트 | `dark:text-slate-400` |
+| 테두리 | `dark:border-slate-800` (입력·버튼은 `slate-700`) |
+| 강조 텍스트/배지 | `dark:text-indigo-400`, 배지 `dark:bg-indigo-500/15 dark:text-indigo-300` |
+| 성공/오류 | `dark:bg-emerald-500/15 dark:text-emerald-300`, `dark:text-red-400` |
+
+- 포커스 링 오프셋은 배경색에 맞춰 `dark:focus-visible:ring-offset-slate-900`(카드·헤더) 또는 `slate-950`(페이지)을 씁니다.
+- 토글 버튼(`ThemeToggle`)은 헤더 오른쪽 끝에 둡니다. 선택값은 `localStorage`의 `theme`에 저장하고, 저장값이 없으면 OS 설정을 따릅니다.
 
 ### 타이포그래피
 
