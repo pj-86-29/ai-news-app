@@ -9,6 +9,7 @@ import { NewsCard } from "@/components/news-card";
 import { NewsGridSkeleton } from "@/components/news-card-skeleton";
 import { NewsCountBadge } from "@/components/news-count-badge";
 import { SearchBar } from "@/components/search-bar";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Pagination } from "@/components/pagination";
 import {
   PAGE_SIZE,
@@ -43,25 +44,32 @@ export default function DashboardPage({
   searchParams,
 }: PageProps<"/dashboard">) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/dashboard" className="text-xl font-bold tracking-tight">
             AI 뉴스 수집기
           </Link>
-          <Show when="signed-in">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
+            <Show when="signed-in">
               <FetchNewsButton />
               <UserButton />
-            </div>
-          </Show>
+            </Show>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 sm:px-6">
         <Suspense fallback={<DashboardSkeleton />}>
           <DashboardContent searchParams={searchParams} />
         </Suspense>
       </main>
+      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-slate-500 sm:px-6 dark:text-slate-400">
+          <p>AI 뉴스 수집기</p>
+          <p>출처: TechCrunch AI · The Verge AI</p>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -75,11 +83,11 @@ async function DashboardContent({
   const { userId } = await auth();
   if (!userId) {
     return (
-      <div className="py-20 text-center text-slate-600">
+      <div className="py-20 text-center text-slate-600 dark:text-slate-400">
         <p>로그인이 필요해요.</p>
         <Link
           href="/"
-          className="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline"
+          className="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
         >
           홈으로 돌아가기
         </Link>
@@ -113,7 +121,7 @@ async function DashboardContent({
         <SearchBar keyword={keyword} category={filter} />
       </div>
       {articles.length === 0 ? (
-        <p className="py-20 text-center text-slate-500">
+        <p className="py-20 text-center text-slate-500 dark:text-slate-400">
           {keyword
             ? `'${keyword}'에 해당하는 뉴스가 없어요.`
             : filter === undefined

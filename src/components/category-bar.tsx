@@ -3,8 +3,8 @@ import type { Category } from "@/db/schema";
 import type { CategoryFilter } from "@/db/queries";
 
 const chip =
-  "rounded-full px-3.5 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none";
-const chipIdle = `${chip} border border-slate-200 bg-white text-slate-700 hover:bg-slate-100`;
+  "rounded-full px-3.5 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-slate-950";
+const chipIdle = `${chip} border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800`;
 const chipActive = `${chip} bg-indigo-600 font-medium text-white`;
 
 function Chip({
@@ -46,7 +46,10 @@ export function CategoryBar({
   };
 
   return (
-    <nav aria-label="카테고리" className="flex flex-wrap items-center gap-2 py-4">
+    <nav
+      aria-label="카테고리"
+      className="flex flex-wrap items-center gap-2 py-4"
+    >
       <Chip href={href()} selected={selected === undefined}>
         전체
       </Chip>
@@ -66,7 +69,7 @@ export function CategoryBar({
         type="button"
         disabled
         title="준비 중입니다"
-        className="cursor-not-allowed rounded-full border border-dashed border-slate-300 px-3.5 py-1.5 text-sm text-slate-500 opacity-70"
+        className="cursor-not-allowed rounded-full border border-dashed border-slate-300 px-3.5 py-1.5 text-sm text-slate-500 opacity-70 dark:border-slate-600 dark:text-slate-400"
       >
         + 카테고리 추가
       </button>

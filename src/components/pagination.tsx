@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { CategoryFilter } from "@/db/queries";
 
 const base =
-  "min-w-9 rounded-lg px-3 py-1.5 text-center text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none";
-const idle = `${base} border border-slate-200 bg-white font-medium text-slate-700 hover:bg-slate-50`;
+  "min-w-9 rounded-lg px-3 py-1.5 text-center text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-slate-950";
+const idle = `${base} border border-slate-200 bg-white font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800`;
 const active = `${base} bg-indigo-600 font-medium text-white`;
-const disabled = `${base} border border-slate-200 bg-white text-slate-500 opacity-50`;
+const disabled = `${base} border border-slate-200 bg-white text-slate-500 opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400`;
 
 const SIBLINGS = 2;
 
@@ -84,7 +84,11 @@ export function Pagination({
       </NavButton>
       {pageItems(page, totalPages).map((item, i) =>
         item === "ellipsis" ? (
-          <span key={`e${i}`} aria-hidden="true" className="px-1 text-slate-500">
+          <span
+            key={`e${i}`}
+            aria-hidden="true"
+            className="px-1 text-slate-500 dark:text-slate-400"
+          >
             …
           </span>
         ) : (
